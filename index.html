@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:white;
+}
+
+/* COMMON */
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transition:opacity 1s ease;
+  z-index:5;
+}
+.hidden{opacity:0;pointer-events:none}
+
+h1{font-family:'Pacifico',cursive;font-size:2.6rem}
+p{font-size:1.1rem;max-width:85%}
+
+/* BUTTONS */
+button{
+  padding:14px 28px;
+  font-size:1.1rem;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  margin:8px;
+}
+#yesBtn{background:hotpink;color:white}
+#noBtn{background:white;color:black;position:absolute}
+#whatTheHell{display:none;background:#ff69b4;color:white}
+
+/* PAGE 1 */
+.button-row{
+  position:relative;
+  width:320px;
+  height:80px;
+}
+
+/* FLOATING DORA */
+#doraLayer{position:absolute;inset:0;z-index:0}
+.dora{
+  position:absolute;
+  width:120px;
+  animation:doraFloat linear infinite;
+}
+@keyframes doraFloat{
+  from{transform:translateY(120vh)}
+  to{transform:translateY(-200px)}
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:24px;
+  animation:heartFloat linear infinite;
+  z-index:2;
+}
+@keyframes heartFloat{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* QUIZ */
+#quiz{opacity:0;transition:opacity 1.2s ease}
+.quiz-btn{
+  background:white;
+  color:#ff4d88;
+  font-weight:bold;
+}
+
+/* PREMIUM FLOAT */
+.premium{
+  position:absolute;
+  animation:floatUp 14s linear forwards, sway 5s ease-in-out infinite;
+  z-index:3;
+}
+@keyframes floatUp{
+  from{transform:translateY(120vh)}
+  to{transform:translateY(-200px)}
+}
+@keyframes sway{
+  0%{margin-left:-10px}
+  50%{margin-left:10px}
+  100%{margin-left:-10px}
+}
+
+/* POPUP */
+#popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.8s;
+  z-index:50;
+}
+#popup.active{opacity:1;pointer-events:auto}
+.popup-box{
+  background:#111;
+  padding:30px;
+  border-radius:20px;
+}
+
+/* FORM PAGE */
+#formPage{
+  background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  font-family:'Pacifico',cursive;
+  overflow:auto;
+}
+#formPage .premium,
+#formPage .heart{display:none!important}
+
+/* FINAL PAGE */
+#finalPage{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+#finalPage .premium,
+#finalPage .heart{display:none!important}
+#formPage form{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 420px;
+}
+
+#formPage input,
+#formPage textarea{
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 14px;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- DORA -->
+<div id="doraLayer">
+  <img src="images/dora1.png" class="dora" style="left:5%;animation-duration:24s">
+  <img src="images/dora2.jpg" class="dora" style="left:30%;animation-duration:22s">
+  <img src="images/dora3.png" class="dora" style="left:55%;animation-duration:26s">
+  <img src="images/dora4.jpg" class="dora" style="left:80%;animation-duration:23s">
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+  <h1>Will you be my Valentine babygirl? 🥰</h1>
+  <div class="button-row">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn" style="right:0">NO 🙄</button>
+  </div>
+  <button id="whatTheHell">
+    What the hell… of course I will be your Valentine my kuchupuchu,
+    now come here and give me a kiss 😘
+  </button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page hidden">
+  <div id="yayy">
+    <h1>YAYYYYY 💕</h1>
+    <p>mei aayaaaaaaa 😘</p>
+  </div>
+  <div id="quiz">
+    <h1>Let’s see how well you know your boyfriend 😋</h1>
+    <p>Who does Mikey love the most?</p>
+    <button class="quiz-btn">A) Dwita</button>
+    <button class="quiz-btn">B) Babydoll</button>
+    <button class="quiz-btn">C) Shundrii</button>
+  </div>
+</div>
+
+<!-- PREMIUM -->
+<div id="premiumPage" class="page hidden">
+  <h1>💎 Premium Access 💎</h1>
+  <p>
+    Congratulations ❤️ you have answered it right and entered the premium side
+    of Mickey Mouse's heart.Please be patient and enjoy how bootifool you look through his eyes😍🥰🌹
+  </p>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+  <div class="popup-box">
+    <button id="kidnapBtn" style="background:black;color:#ff4d88">
+      click here to kidnap you for one day 😈
+    </button>
+  </div>
+</div>
+
+<!-- FORM -->
+<div id="formPage" class="page hidden">
+  <h1>Valentine Mission 💖</h1>
+
+  <form
+    action="https://formspree.io/f/xdalozza"
+    method="POST"
+    onsubmit="handleSubmit(event)"
+  >
+    <input name="name" placeholder="Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="phone" placeholder="Phone Number" required>
+
+    <textarea name="q1" placeholder="Guess where we are going on Valentine's Day?"></textarea>
+    <textarea name="q2" placeholder="Guess what we are eating on Valentine's Day?"></textarea>
+    <textarea name="q3" placeholder="Guess Michael’s outfit color?"></textarea>
+    <textarea name="q4" placeholder="Guess pickup time?"></textarea>
+    <textarea name="q5" placeholder="On a scale of 1 to 10 how happy is Michael to see you?"></textarea>
+    <textarea name="q6" placeholder="Guess what khurafate we are doing on Valentine's Day?"></textarea>
+    <textarea name="q7" placeholder="Guess when we are having sex again 😋🥰😘😂?"></textarea>
+
+    <button type="submit">Submit 💖</button>
+  </form>
+</div>
+
+<!-- FINAL -->
+<div id="finalPage" class="page hidden">
+  <h1>I loveee youu my babydoll 💖</h1>
+  <p>
+    Thank you for being this beautiful and always entertaining me.
+    I enjoy my life when I’m with you.Happy Valentines Day My Love.
+  </p>
+  <h2 id="countdown"></h2>
+</div>
+
+<audio id="bgMusic" src="music/song1.mp3" preload="auto"></audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const bgMusic = document.getElementById("bgMusic");
+
+/* NO BUTTON — DESKTOP */
+noBtn.addEventListener("mouseenter", () => {
+  noBtn.style.left = Math.random()*260 + "px";
+  noBtn.style.top  = Math.random()*120 + "px";
+});
+
+/* NO BUTTON — MOBILE */
+noBtn.addEventListener("touchstart", e => {
+  e.preventDefault();
+  noBtn.style.transform =
+    `translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+  navigator.vibrate?.(80);
+});
+
+/* HEARTS */
+setInterval(()=>{
+  if(!premiumPage.classList.contains("hidden")) return;
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration="6s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},500);
+
+setTimeout(()=>whatTheHell.style.display="block",6000);
+
+function goToPage2(){
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+
+  bgMusic.currentTime = 8;
+  bgMusic.loop = true;
+  bgMusic.volume = 0.5;
+  bgMusic.play().catch(()=>{});
+
+  setTimeout(()=>{
+    yayy.style.opacity=0;
+    quiz.style.opacity=1;
+  },4000);
+}
+
+yesBtn.onclick = goToPage2;
+whatTheHell.onclick = goToPage2;
+
+document.querySelectorAll(".quiz-btn").forEach(b=>{
+  b.onclick=()=>{
+    page2.classList.add("hidden");
+    premiumPage.classList.remove("hidden");
+    doraLayer.style.display="none";
+    startPremium();
+    setTimeout(()=>popup.classList.add("active"),20000);
+  }
+});
+
+/* PREMIUM FLOAT */
+let premiumInterval;
+const pics=["pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg","pic5.jpg","pic6.jpg"];
+let idx=0;
+
+function startPremium(){
+  if(premiumInterval) return;
+  premiumInterval=setInterval(()=>{
+    const img=document.createElement("img");
+    img.src="premium/"+pics[idx];
+    img.className="premium";
+    img.style.width="110px";
+    img.style.left=Math.random()*85+"vw";
+    document.body.appendChild(img);
+
+    const e=document.createElement("div");
+    e.className="heart";
+    e.innerText=Math.random()>0.5?"🥰":"😍";
+    e.style.left=Math.random()*90+"vw";
+    e.style.animationDuration="8s";
+    document.body.appendChild(e);
+
+    setTimeout(()=>{img.remove();e.remove()},14000);
+    idx=(idx+1)%pics.length;
+  },1500);
+}
+
+kidnapBtn.onclick=()=>{
+  popup.classList.remove("active");
+  premiumPage.classList.add("hidden");
+  clearInterval(premiumInterval);
+  formPage.classList.remove("hidden");
+};
+
+document.getElementById("valentineForm").addEventListener("submit", function(e){
+  e.preventDefault(); // 🚫 stops submission page
+
+  fetch("https://formspree.io/f/abcdwxyz", {
+    method: "POST",
+    body: new FormData(this),
+    headers: { 'Accept': 'application/json' }
+  }).then(() => {
+    formPage.classList.add("hidden");
+    finalPage.classList.remove("hidden");
+    startCountdown();
+  });
+});
+
+function startCountdown(){
+  const target=new Date("Feb 14, 2026 00:00:00").getTime();
+  setInterval(()=>{
+    const d=target-Date.now();
+    countdown.innerText=
+      `${Math.floor(d/3600000)} hrs ${Math.floor(d%3600000/60000)} mins ${Math.floor(d%60000/1000)} secs left 💕`;
+  },1000);
+}
+function handleSubmit(event){
+  event.preventDefault();
+
+  const form = event.target;
+
+  fetch(form.action, {
+    method: "POST",
+    body: new FormData(form),
+    headers: { Accept: "application/json" }
+  }).then(() => {
+    formPage.classList.add("hidden");
+    finalPage.classList.remove("hidden");
+    startCountdown();
+  });
+}
+
+</script>
+
+</body>
+</html>
